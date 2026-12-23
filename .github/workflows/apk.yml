@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: "8.10.2"
       - run: unzip DAYZERO-updated.zip
+      - run: echo 'android { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }' >> DAYZERO/app/build.gradle.kts
       - run: gradle assembleDebug
         working-directory: DAYZERO
       - uses: actions/upload-artifact@v4
